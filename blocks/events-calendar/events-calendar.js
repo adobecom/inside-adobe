@@ -231,7 +231,7 @@ export default async function init(block) {
     const matches = events.filter((row) => {
       const end = (row.end || row.start).slice(0, 10);
       const start = row.start.slice(0, 10);
-      return end >= from && (!to || start <= to) && filters.matches(row.all);
+      return end >= from && (!to || start <= to) && filters.acceptsTags(row.all);
     });
     // a running multi-day event shows the first day in view
     items.replaceChildren(...matches.slice(0, shown)

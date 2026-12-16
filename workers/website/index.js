@@ -16,22 +16,22 @@ import fetchDaSc from './handlers/dasc.js';
 const ROUTES = [
   // Handle schedule manifests
   {
-    match: (path) => path.includes('/schedules/') && path.endsWith('json'),
+    accepts: (path) => path.includes('/schedules/') && path.endsWith('json'),
     handler: fetchSchedule,
   },
   // Handle structured content
   {
-    match: (path) => path.includes('/dasc/') && path.endsWith('json'),
+    accepts: (path) => path.includes('/dasc/') && path.endsWith('json'),
     handler: fetchDaSc,
   },
   // Handle drafts
   {
-    match: (path) => path.startsWith('/drafts'),
+    accepts: (path) => path.startsWith('/drafts'),
     handler: () => new Response('Not found - drafts are denied on production.', { status: 404 }),
   },
   // Default AEM handler should be last
   {
-    match: () => true,
+    accepts: () => true,
     handler: fetchFromAem,
     cache: true,
   },
@@ -118,7 +118,7 @@ export default {
 
     const savedSearch = formatSearchParams(url);
 
-    const { handler, cache } = ROUTES.find((route) => route.match(url.pathname));
+    const { handler, cache } = ROUTES.find((route) => route.accepts(url.pathname));
 
     return handler({ url, env, request, cache, savedSearch });
   },
