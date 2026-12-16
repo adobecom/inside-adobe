@@ -71,7 +71,7 @@ export default async function init(block) {
 
   render = () => {
     chips.replaceChildren(...filters.chips());
-    const matches = articles.filter((row) => filters.matches(row.all));
+    const matches = articles.filter((row) => filters.acceptsTags(row.all));
     items.replaceChildren(...matches.slice(0, shown).map(item));
     count.textContent = `Displaying ${Math.min(shown, matches.length)} of ${matches.length}`;
     more.hidden = shown >= matches.length;

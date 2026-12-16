@@ -131,7 +131,7 @@ export function tagFilters(groups, onChange) {
       regionDefaults().forEach((tag) => selected.add(tag));
     },
     // all groups with a selection must match; within a group any tag does
-    matches(tags) {
+    acceptsTags(tags) {
       return Object.values(Object.groupBy([...selected], category))
         .every((sels) => tags.some((tag) => sels.some((sel) => covers(sel, tag))));
     },

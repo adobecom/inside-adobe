@@ -84,4 +84,21 @@ describe('news-list', () => {
     el.querySelector('.listing-reset').click();
     expect(chips(el)).to.deep.equal(['Global', 'Americas']);
   });
+
+  ['article_topic:(a+)+$', 'article_topic:['].forEach((value) => {
+    it(`treats the URL tag ${value} as literal text`, async () => {
+      const href = (suffix = '') => `/news?${new URLSearchParams({ tagValue: value + suffix })}`;
+      const index = {
+        data: [
+          article('/news/exact', '2026-10-01', 'global', [href()]),
+          article('/news/child', '2026-10-02', 'global', [href('/child')]),
+          article('/news/other', '2026-10-03', 'global', [tag('article_topic', 'aaaa')]),
+        ],
+      };
+      window.fetch = async (url) => new Response(JSON.stringify(String(url).includes('filters') ? FILTERS : index));
+      window.history.replaceState(null, '', `?${new URLSearchParams({ tagValue: value })}`);
+      const el = await block();
+      expect(paths(el)).to.deep.equal(['/news/child', '/news/exact']);
+    });
+  });
 });
